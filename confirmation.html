@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transfer Confirmation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">QuickTransfer</a>
+            <ul>
+                <li><a href="index.html">Send Money</a></li>
+                <li><a href="#">Transaction History</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="confirmation">
+            <h1>Transfer Successful!</h1>
+            <div id="confirmation-details">
+                <p><strong>Recipient's Name:</strong> <span id="recipient-name"></span></p>
+                <p><strong>Recipient's Email:</strong> <span id="recipient-email"></span></p>
+                <p><strong>Recipient's Country:</strong> <span id="recipient-country"></span></p>
+                <p><strong>Amount (USD):</strong> $<span id="amount"></span></p>
+            </div>
+            <a href="index.html" class="btn">Make Another Transfer</a>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const transferData = JSON.parse(localStorage.getItem('transferData'));
+
+            if (transferData) {
+                document.getElementById('recipient-name').textContent = transferData.recipientName;
+                document.getElementById('recipient-email').textContent = transferData.recipientEmail;
+                document.getElementById('recipient-country').textContent = transferData.recipientCountry;
+                document.getElementById('amount').textContent = transferData.amount;
+            } else {
+                // Redirect to home if no data is found
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>
